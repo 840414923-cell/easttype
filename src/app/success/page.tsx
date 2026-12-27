@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
-import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import SuccessClient from "./success-client"
-import { verifyCheckout, signReportAccess } from "@/lib/checkout-auth"
+import { verifyCheckout } from "@/lib/checkout-auth"
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -24,15 +23,6 @@ export default async function SuccessPage({
   if (!payload) {
     redirect("/")
   }
-
-  const cookieStore = await cookies()
-  cookieStore.set("et_plan", signReportAccess(payload.plan, payload.type, payload.sex), {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-  })
 
   return <SuccessClient />
 }

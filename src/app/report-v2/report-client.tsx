@@ -11,10 +11,6 @@ import type { ReportBasic, ReportPro } from "@/lib/reports-json"
 import { Nav } from "@/components/nav"
 import { Footer } from "@/components/footer"
 import ExploreMore from "@/components/explore-more"
-import { CreemCheckout } from "@creem_io/nextjs"
-
-const CREEM_PRODUCT_PRO = process.env.NEXT_PUBLIC_CREEM_PRODUCT_PRO!
-
 const SEASON_KEYS = ["spring", "summer", "autumn", "winter"] as const
 const SEASON_LABELS: Record<string, Record<string, string>> = {
   en: { spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter" },
@@ -266,15 +262,12 @@ function MobileReading({ report, pro, lc, ui, ct, sex, typeId, isPro, upgradeTok
         <div className="border-2 border-dashed border-accent rounded-xl p-5 text-center bg-[rgba(140,45,42,0.04)]">
           <div className="text-accent text-xs font-bold uppercase tracking-wider mb-1">{ui.proUpgradeTitle}</div>
           <p className="text-[15px] text-text2 mb-3">{ui.proUpgradeDesc}</p>
-          <CreemCheckout
-            productId={CREEM_PRODUCT_PRO}
-            successUrl={`/success?type=${typeId}&sex=${sex}&plan=pro&token=${upgradeToken}`}
-            metadata={{ type: typeId, sex, plan: "pro" }}
+          <Link
+            href={`/checkout?token=${upgradeToken}`}
+            className="inline-flex items-center px-5 py-2 rounded-full text-sm font-semibold cursor-pointer bg-gradient-to-r from-accent to-accent2 text-white no-underline"
           >
-            <div className="inline-flex items-center px-5 py-2 rounded-full text-sm font-semibold cursor-pointer bg-gradient-to-r from-accent to-accent2 text-white">
-              {ui.proUpgradeCta}
-            </div>
-          </CreemCheckout>
+            {ui.proUpgradeCta}
+          </Link>
         </div>
       )}
     </div>
@@ -723,15 +716,12 @@ function A4Report({ report, pro, lc, ui, ct, sex, typeId, isPro, locale, upgrade
             <div className="print:hidden border-2 border-dashed border-[#A63A3A] rounded-lg px-6 py-4 mt-6 text-center bg-[#fdf9f3]">
               <div className="text-[10px] font-bold text-[#A63A3A] uppercase tracking-wider mb-1">{a4ui.proUpgradeTitle}</div>
               <p className="text-[13px] text-[#444] mb-3 max-w-md mx-auto">{a4ui.proUpgradeDesc}</p>
-              <CreemCheckout
-                productId={CREEM_PRODUCT_PRO}
-                successUrl={`/success?type=${typeId}&sex=${sex}&plan=pro&token=${upgradeToken}`}
-                metadata={{ type: typeId, sex, plan: "pro" }}
+              <Link
+                href={`/checkout?token=${upgradeToken}`}
+                className="inline-flex items-center px-5 py-1.5 rounded text-[13px] font-semibold cursor-pointer bg-[#A63A3A] text-white no-underline"
               >
-                <div className="inline-flex items-center px-5 py-1.5 rounded text-[13px] font-semibold cursor-pointer bg-[#A63A3A] text-white">
-                  {a4ui.proUpgradeCta}
-                </div>
-              </CreemCheckout>
+                {a4ui.proUpgradeCta}
+              </Link>
             </div>
           )}
         </div>
